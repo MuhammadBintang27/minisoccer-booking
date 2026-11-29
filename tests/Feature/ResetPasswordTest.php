@@ -16,6 +16,7 @@ class ResetPasswordTest extends TestCase
     public function test_user_can_reset_password_via_emailed_link(): void
     {
         Notification::fake();
+        $this->withoutVite();
         $user = User::factory()->create(['email' => 'a@example.com']);
 
         $this->post(route('password.email'), ['email' => 'a@example.com'])->assertSessionHas('status');
