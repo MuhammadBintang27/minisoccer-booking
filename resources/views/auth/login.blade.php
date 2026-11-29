@@ -3,6 +3,10 @@
         <div class="rounded-xl bg-white p-8 shadow-sm">
             <h1 class="text-xl font-bold text-slate-800">Login Member</h1>
 
+            @if (session('status'))
+                <div class="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">{{ session('status') }}</div>
+            @endif
+
             @if ($errors->any())
                 <div class="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
                     @foreach ($errors->all() as $error)
@@ -26,10 +30,13 @@
                         class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-navy focus:outline-none">
                 </div>
 
-                <label class="flex items-center gap-2 text-sm text-slate-600">
-                    <input type="checkbox" name="remember" class="rounded border-slate-300">
-                    Ingat saya
-                </label>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm text-slate-600">
+                        <input type="checkbox" name="remember" class="rounded border-slate-300">
+                        Ingat saya
+                    </label>
+                    <a href="{{ route('password.request') }}" class="text-sm font-semibold text-navy hover:underline">Lupa password?</a>
+                </div>
 
                 <button type="submit" class="w-full rounded-lg bg-gold px-4 py-2 font-semibold text-navy-dark hover:bg-gold-dark">
                     Login
