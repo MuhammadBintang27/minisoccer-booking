@@ -12,6 +12,8 @@ class Lapangan extends Model
 
     protected $table = 'lapangan';
 
+    protected $primaryKey = 'id_lapangan';
+
     protected $fillable = [
         'nama',
         'deskripsi',
@@ -27,16 +29,16 @@ class Lapangan extends Model
 
     public function jadwalLapangan(): HasMany
     {
-        return $this->hasMany(JadwalLapangan::class);
+        return $this->hasMany(JadwalLapangan::class, 'lapangan_id');
     }
 
     public function pemesanan(): HasMany
     {
-        return $this->hasMany(Pemesanan::class);
+        return $this->hasMany(Pemesanan::class, 'lapangan_id');
     }
 
     public function paketLangganan(): HasMany
     {
-        return $this->hasMany(PaketLangganan::class);
+        return $this->hasMany(PaketLangganan::class, 'lapangan_id');
     }
 }

@@ -16,6 +16,8 @@ class Pemesanan extends Model
 
     protected $table = 'pemesanan';
 
+    protected $primaryKey = 'id_pemesanan';
+
     protected $fillable = [
         'lapangan_id',
         'member_id',
@@ -42,17 +44,17 @@ class Pemesanan extends Model
 
     public function lapangan(): BelongsTo
     {
-        return $this->belongsTo(Lapangan::class);
+        return $this->belongsTo(Lapangan::class, 'lapangan_id');
     }
 
     public function member(): BelongsTo
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Member::class, 'member_id');
     }
 
     public function paketLangganan(): BelongsTo
     {
-        return $this->belongsTo(PaketLangganan::class);
+        return $this->belongsTo(PaketLangganan::class, 'paket_langganan_id');
     }
 
     /**
@@ -66,7 +68,7 @@ class Pemesanan extends Model
 
     public function layananTambahan(): BelongsToMany
     {
-        return $this->belongsToMany(LayananTambahan::class, 'pemesanan_layanan_tambahan')
+        return $this->belongsToMany(LayananTambahan::class, 'pemesanan_layanan_tambahan', 'pemesanan_id', 'layanan_tambahan_id')
             ->withPivot('harga', 'jumlah')
             ->withTimestamps();
     }

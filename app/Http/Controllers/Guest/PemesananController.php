@@ -22,8 +22,8 @@ class PemesananController extends Controller
     public function create(Request $request): View
     {
         $lapangan = Lapangan::findOrFail($request->query('lapangan_id'));
-        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id)
-            ->whereIn('id', (array) $request->query('jadwal_id', []))
+        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id_lapangan)
+            ->whereIn('id_jadwal_lapangan', (array) $request->query('jadwal_id', []))
             ->orderBy('jam_mulai')
             ->get();
         $tanggal = Carbon::parse($request->query('tanggal'));
@@ -37,8 +37,8 @@ class PemesananController extends Controller
         $validated = $request->validated();
 
         $lapangan = Lapangan::findOrFail($validated['lapangan_id']);
-        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id)
-            ->whereIn('id', $validated['jadwal_id'])
+        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id_lapangan)
+            ->whereIn('id_jadwal_lapangan', $validated['jadwal_id'])
             ->get();
         $tanggal = Carbon::parse($validated['tanggal']);
         $addonQuantities = $this->addonQuantities($validated);
@@ -56,7 +56,7 @@ class PemesananController extends Controller
             return back()->withInput()->withErrors(['jadwal_id' => $e->getMessage()]);
         }
 
-        return redirect()->signedRoute('guest.pemesanan.show', ['pemesanan' => $pemesanan->id]);
+        return redirect()->signedRoute('guest.pemesanan.show', ['pemesanan' => $pemesanan->id_pemesanan]);
     }
 
     public function show(Pemesanan $pemesanan): View
@@ -70,7 +70,7 @@ class PemesananController extends Controller
             $opsiBayar[] = ['jenis' => 'lunas', 'label' => 'Lunasi Sekarang', 'jumlah' => $pemesanan->sisaTagihan()];
         }
 
-        $opsiBayarUrl = URL::signedRoute('guest.pemesanan.opsi-bayar', ['pemesanan' => $pemesanan->id]);
+        $opsiBayarUrl = URL::signedRoute('guest.pemesanan.opsi-bayar', ['pemesanan' => $pemesanan->id_pemesanan]);
 
         return view('guest.pemesanan.show', compact('pemesanan', 'opsiBayar', 'opsiBayarUrl'));
     }
@@ -114,7 +114,7 @@ class PemesananController extends Controller
                 ->get()
                 ->map(fn (Pemesanan $item) => [
                     'pemesanan' => $item,
-                    'url' => URL::signedRoute('guest.pemesanan.show', ['pemesanan' => $item->id]),
+                    'url' => URL::signedRoute('guest.pemesanan.show', ['pemesanan' => $item->id_pemesanan]),
                 ]);
         }
 

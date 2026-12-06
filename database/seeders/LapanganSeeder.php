@@ -35,7 +35,7 @@ class LapanganSeeder extends Seeder
 
             JadwalLapangan::updateOrCreate(
                 [
-                    'lapangan_id' => $lapangan->id,
+                    'lapangan_id' => $lapangan->id_lapangan,
                     'jam_mulai' => $jamMulai,
                 ],
                 [

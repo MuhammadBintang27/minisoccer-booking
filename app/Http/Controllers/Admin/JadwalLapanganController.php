@@ -30,7 +30,7 @@ class JadwalLapanganController extends Controller
 
     public function update(JadwalLapanganRequest $request, Lapangan $lapangan, JadwalLapangan $jadwal): RedirectResponse
     {
-        abort_unless($jadwal->lapangan_id === $lapangan->id, 404);
+        abort_unless($jadwal->lapangan_id === $lapangan->id_lapangan, 404);
 
         $jadwal->update([
             ...$request->validated(),
@@ -42,7 +42,7 @@ class JadwalLapanganController extends Controller
 
     public function destroy(Lapangan $lapangan, JadwalLapangan $jadwal): RedirectResponse
     {
-        abort_unless($jadwal->lapangan_id === $lapangan->id, 404);
+        abort_unless($jadwal->lapangan_id === $lapangan->id_lapangan, 404);
 
         $jadwal->delete();
 

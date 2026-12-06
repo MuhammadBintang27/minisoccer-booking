@@ -18,7 +18,7 @@ class PublicPageController extends Controller
     {
         $daftarLapangan = Lapangan::where('is_active', true)->orderBy('nama')->get();
 
-        $lapangan = $daftarLapangan->firstWhere('id', (int) $request->query('lapangan_id'))
+        $lapangan = $daftarLapangan->firstWhere('id_lapangan', (int) $request->query('lapangan_id'))
             ?? $daftarLapangan->first();
 
         $bulan = $request->query('bulan')

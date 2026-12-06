@@ -20,7 +20,7 @@ class ProcessMidtransNotification implements ShouldQueue
     public function handle(SubscriptionService $subscriptionService, PaymentService $paymentService): void
     {
         DB::transaction(function () use ($subscriptionService, $paymentService) {
-            $pembayaran = Pembayaran::where('id', $this->pembayaranId)->lockForUpdate()->first();
+            $pembayaran = Pembayaran::where('id_pembayaran', $this->pembayaranId)->lockForUpdate()->first();
 
             if (! $pembayaran) {
                 return;

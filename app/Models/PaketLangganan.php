@@ -17,6 +17,8 @@ class PaketLangganan extends Model
 
     protected $table = 'paket_langganan';
 
+    protected $primaryKey = 'id_paket_langganan';
+
     protected $fillable = [
         'member_id',
         'lapangan_id',
@@ -41,17 +43,17 @@ class PaketLangganan extends Model
 
     public function member(): BelongsTo
     {
-        return $this->belongsTo(Member::class);
+        return $this->belongsTo(Member::class, 'member_id');
     }
 
     public function lapangan(): BelongsTo
     {
-        return $this->belongsTo(Lapangan::class);
+        return $this->belongsTo(Lapangan::class, 'lapangan_id');
     }
 
     public function pemesanan(): HasMany
     {
-        return $this->hasMany(Pemesanan::class);
+        return $this->hasMany(Pemesanan::class, 'paket_langganan_id');
     }
 
     public function pembayaran(): MorphMany
@@ -76,7 +78,7 @@ class PaketLangganan extends Model
     {
         return $this->pemesanan
             ->flatMap(fn (Pemesanan $p) => $p->layananTambahan)
-            ->groupBy('id')
+            ->groupBy('id_layanan_tambahan')
             ->map(function (Collection $grup) {
                 $addon = $grup->first();
                 // Jumlah per pertemuan sama tiap minggu (dipilih sekali saat checkout), jadi ambil salah satu saja.

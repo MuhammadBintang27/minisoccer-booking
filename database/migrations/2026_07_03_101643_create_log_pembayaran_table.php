@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('log_pembayaran', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('pembayaran_id')->constrained('pembayaran')->cascadeOnDelete();
+            $table->id('id_log_pembayaran');
+            $table->foreignId('pembayaran_id')->constrained('pembayaran', 'id_pembayaran')->cascadeOnDelete();
             $table->string('event_type');
             $table->json('payload');
             $table->timestamps();

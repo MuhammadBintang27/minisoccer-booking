@@ -5,7 +5,7 @@
             <select name="lapangan_id" onchange="this.form.submit()" class="mt-1.5 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy/30">
                 <option value="">Semua</option>
                 @foreach ($daftarLapangan as $item)
-                    <option value="{{ $item->id }}" {{ request('lapangan_id') == $item->id ? 'selected' : '' }}>{{ $item->nama }}</option>
+                    <option value="{{ $item->id_lapangan }}" {{ request('lapangan_id') == $item->id_lapangan ? 'selected' : '' }}>{{ $item->nama }}</option>
                 @endforeach
             </select>
         </div>

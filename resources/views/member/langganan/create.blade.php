@@ -15,7 +15,7 @@
                     <select name="lapangan_id" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy/30">
                         <option value="">-- Pilih --</option>
                         @foreach ($daftarLapangan as $item)
-                            <option value="{{ $item->id }}" {{ $lapangan && $lapangan->id === $item->id ? 'selected' : '' }}>
+                            <option value="{{ $item->id_lapangan }}" {{ $lapangan && $lapangan->id_lapangan === $item->id_lapangan ? 'selected' : '' }}>
                                 {{ $item->nama }}
                             </option>
                         @endforeach
@@ -66,7 +66,7 @@
         @else
             <form method="POST" action="{{ route('member.langganan.store') }}" class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 @csrf
-                <input type="hidden" name="lapangan_id" value="{{ $lapangan->id }}">
+                <input type="hidden" name="lapangan_id" value="{{ $lapangan->id_lapangan }}">
                 <input type="hidden" name="hari" value="{{ $hari }}">
                 <input type="hidden" name="bulan" value="{{ $bulan->format('Y-m') }}">
 
@@ -87,14 +87,14 @@
 
                     <div class="mt-2 space-y-2">
                         @foreach ($slots as $slot)
-                            @php $slotTersedia = $previewPerSlot[$slot->id]->every(fn ($status) => $status === 'tersedia'); @endphp
+                            @php $slotTersedia = $previewPerSlot[$slot->id_jadwal_lapangan]->every(fn ($status) => $status === 'tersedia'); @endphp
                             <label @class([
                                 'flex items-center justify-between rounded-lg border p-3 text-xs transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/10',
                                 'cursor-pointer border-slate-200 hover:border-slate-300' => $slotTersedia,
                                 'cursor-not-allowed border-slate-100 bg-slate-50 opacity-60' => ! $slotTersedia,
                             ])>
                                 <span class="flex items-center gap-3">
-                                    <input type="checkbox" name="jadwal_id[]" value="{{ $slot->id }}" class="rounded border-slate-300 text-navy focus:ring-navy/30" {{ $slotTersedia ? '' : 'disabled' }}>
+                                    <input type="checkbox" name="jadwal_id[]" value="{{ $slot->id_jadwal_lapangan }}" class="rounded border-slate-300 text-navy focus:ring-navy/30" {{ $slotTersedia ? '' : 'disabled' }}>
                                     <span>
                                         <span class="font-semibold text-slate-800">{{ substr($slot->jam_mulai, 0, 5) }}-{{ substr($slot->jam_selesai, 0, 5) }}</span>
                                         <span class="ml-1 text-slate-500">
@@ -103,7 +103,7 @@
                                     </span>
                                 </span>
                                 <span class="flex items-center gap-1">
-                                    @foreach ($previewPerSlot[$slot->id] as $status)
+                                    @foreach ($previewPerSlot[$slot->id_jadwal_lapangan] as $status)
                                         <span @class([
                                             'flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold',
                                             'bg-green-100 text-green-700' => $status === 'tersedia',
@@ -127,13 +127,13 @@
                             @foreach ($layananTambahan as $addon)
                                 <label class="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm transition-colors hover:border-slate-300 has-[:checked]:border-gold has-[:checked]:bg-gold/10">
                                     <span class="flex items-center gap-2">
-                                        <input type="checkbox" name="layanan_tambahan_id[]" value="{{ $addon->id }}" class="rounded border-slate-300 text-navy focus:ring-navy/30">
+                                        <input type="checkbox" name="layanan_tambahan_id[]" value="{{ $addon->id_layanan_tambahan }}" class="rounded border-slate-300 text-navy focus:ring-navy/30">
                                         {{ $addon->nama }}
                                     </span>
                                     <span class="flex items-center gap-2">
                                         <span class="text-slate-500">Rp{{ number_format($addon->harga, 0, ',', '.') }}</span>
                                         @if ($addon->pakai_jumlah)
-                                            <input type="number" name="layanan_tambahan_jumlah[{{ $addon->id }}]" value="1" min="1" max="20"
+                                            <input type="number" name="layanan_tambahan_jumlah[{{ $addon->id_layanan_tambahan }}]" value="1" min="1" max="20"
                                                 aria-label="Jumlah {{ $addon->nama }}"
                                                 class="w-14 rounded-lg border border-slate-300 px-2 py-1 text-xs focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy/30">
                                         @endif

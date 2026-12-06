@@ -11,6 +11,8 @@ class Pembayaran extends Model
 {
     protected $table = 'pembayaran';
 
+    protected $primaryKey = 'id_pembayaran';
+
     protected $fillable = [
         'payable_type',
         'payable_id',
@@ -41,7 +43,7 @@ class Pembayaran extends Model
 
     public function logPembayaran(): HasMany
     {
-        return $this->hasMany(LogPembayaran::class);
+        return $this->hasMany(LogPembayaran::class, 'pembayaran_id');
     }
 
     public function dikonfirmasiOleh(): BelongsTo

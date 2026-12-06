@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('member', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->unique()->constrained('users')->cascadeOnDelete();
+            $table->id('id_member');
+            $table->foreignId('user_id')->unique()->constrained('users', 'id_users')->cascadeOnDelete();
             $table->string('kode_member')->unique();
             $table->date('tanggal_gabung');
             $table->enum('status', ['active', 'inactive'])->default('active');

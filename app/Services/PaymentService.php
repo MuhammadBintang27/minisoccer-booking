@@ -26,7 +26,7 @@ class PaymentService
     public function getOrCreateSnapTransaction(Model $payable, float $jumlah, string $orderPrefix, array $customerDetails): array
     {
         $pembayaran = Pembayaran::where('payable_type', $payable::class)
-            ->where('payable_id', $payable->id)
+            ->where('payable_id', $payable->getKey())
             ->where('status', 'pending')
             ->where('channel', 'midtrans')
             ->where('jumlah', $jumlah)
@@ -35,9 +35,9 @@ class PaymentService
         if (! $pembayaran) {
             $pembayaran = Pembayaran::create([
                 'payable_type' => $payable::class,
-                'payable_id' => $payable->id,
+                'payable_id' => $payable->getKey(),
                 'channel' => 'midtrans',
-                'midtrans_order_id' => $orderPrefix.'-'.$payable->id.'-'.now()->timestamp,
+                'midtrans_order_id' => $orderPrefix.'-'.$payable->getKey().'-'.now()->timestamp,
                 'jumlah' => $jumlah,
                 'status' => 'pending',
             ]);
@@ -62,13 +62,13 @@ class PaymentService
         return DB::transaction(function () use ($payable, $jumlah, $admin) {
             $pembayaran = Pembayaran::create([
                 'payable_type' => $payable::class,
-                'payable_id' => $payable->id,
+                'payable_id' => $payable->getKey(),
                 'channel' => 'cash',
                 'midtrans_order_id' => null,
                 'jumlah' => $jumlah,
                 'status' => 'settlement',
                 'paid_at' => now(),
-                'dikonfirmasi_oleh' => $admin->id,
+                'dikonfirmasi_oleh' => $admin->id_users,
             ]);
 
             $this->applySettlementEffects($payable, $pembayaran);

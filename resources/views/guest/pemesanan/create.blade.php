@@ -1,6 +1,6 @@
 <x-layouts.site title="Pemesanan Lapangan - MYSOC Meulaboh">
     <section class="mx-auto max-w-md px-4 py-10 md:px-6">
-        <a href="{{ route('home', ['lapangan_id' => $lapangan->id, 'tanggal' => $tanggal->toDateString()]) }}#jadwal" class="inline-flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-navy">
+        <a href="{{ route('home', ['lapangan_id' => $lapangan->id_lapangan, 'tanggal' => $tanggal->toDateString()]) }}#jadwal" class="inline-flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-navy">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
             </svg>
@@ -52,9 +52,9 @@
 
                 <form method="POST" action="{{ route('guest.pemesanan.store') }}" class="mt-5 space-y-4">
                     @csrf
-                    <input type="hidden" name="lapangan_id" value="{{ $lapangan->id }}">
+                    <input type="hidden" name="lapangan_id" value="{{ $lapangan->id_lapangan }}">
                     @foreach ($slots as $slot)
-                        <input type="hidden" name="jadwal_id[]" value="{{ $slot->id }}">
+                        <input type="hidden" name="jadwal_id[]" value="{{ $slot->id_jadwal_lapangan }}">
                     @endforeach
                     <input type="hidden" name="tanggal" value="{{ $tanggal->toDateString() }}">
 
@@ -78,13 +78,13 @@
                                 @foreach ($layananTambahan as $addon)
                                     <label class="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm transition-colors hover:border-slate-300 has-[:checked]:border-gold has-[:checked]:bg-gold/10">
                                         <span class="flex items-center gap-2">
-                                            <input type="checkbox" name="layanan_tambahan_id[]" value="{{ $addon->id }}" class="rounded border-slate-300 text-navy focus:ring-navy/30">
+                                            <input type="checkbox" name="layanan_tambahan_id[]" value="{{ $addon->id_layanan_tambahan }}" class="rounded border-slate-300 text-navy focus:ring-navy/30">
                                             {{ $addon->nama }}
                                         </span>
                                         <span class="flex items-center gap-2">
                                             <span class="text-xs text-slate-500">Rp{{ number_format($addon->harga, 0, ',', '.') }}</span>
                                             @if ($addon->pakai_jumlah)
-                                                <input type="number" name="layanan_tambahan_jumlah[{{ $addon->id }}]" value="1" min="1" max="20"
+                                                <input type="number" name="layanan_tambahan_jumlah[{{ $addon->id_layanan_tambahan }}]" value="1" min="1" max="20"
                                                     aria-label="Jumlah {{ $addon->nama }}"
                                                     class="w-14 rounded-lg border border-slate-300 px-2 py-1 text-xs focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy/30">
                                             @endif

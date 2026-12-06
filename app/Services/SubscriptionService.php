@@ -79,16 +79,16 @@ class SubscriptionService
         // hari (weekday/weekend) sama untuk semua kemunculan tanggal karena hari-dalam-minggu-nya tetap
         $hargaPerPertemuan = $sorted->sum(fn ($slot) => $slot->hargaUntukTanggal($tanggalList[0], 'member'));
 
-        $addons = LayananTambahan::whereIn('id', array_keys($addonQuantities))->where('is_active', true)->get();
+        $addons = LayananTambahan::whereIn('id_layanan_tambahan', array_keys($addonQuantities))->where('is_active', true)->get();
         // Kunci ke 1 kalau layanan ini nggak diizinkan pakai jumlah, terlepas dari apa yang dikirim client.
-        $addonPerPertemuan = $addons->sum(fn ($addon) => $addon->harga * ($addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id]) : 1));
+        $addonPerPertemuan = $addons->sum(fn ($addon) => $addon->harga * ($addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id_layanan_tambahan]) : 1));
 
         return DB::transaction(function () use ($member, $lapangan, $jamMulai, $jamSelesai, $tanggalList, $hargaPerPertemuan, $addonPerPertemuan, $addons, $addonQuantities) {
-            Lapangan::where('id', $lapangan->id)->lockForUpdate()->first();
+            Lapangan::where('id_lapangan', $lapangan->id_lapangan)->lockForUpdate()->first();
 
             $tanggalString = array_map(fn (Carbon $d) => $d->toDateString(), $tanggalList);
 
-            $bentrok = Pemesanan::where('lapangan_id', $lapangan->id)
+            $bentrok = Pemesanan::where('lapangan_id', $lapangan->id_lapangan)
                 ->whereIn('tanggal_main', $tanggalString)
                 ->whereIn('status', ['pending', 'confirmed'])
                 ->where('jam_mulai', '<', $jamSelesai)
@@ -102,8 +102,8 @@ class SubscriptionService
             $jumlahPertemuan = count($tanggalList);
 
             $paket = PaketLangganan::create([
-                'member_id' => $member->id,
-                'lapangan_id' => $lapangan->id,
+                'member_id' => $member->id_member,
+                'lapangan_id' => $lapangan->id_lapangan,
                 'hari' => $tanggalList[0]->dayOfWeekIso,
                 'jam_mulai' => $jamMulai,
                 'jam_selesai' => $jamSelesai,
@@ -116,9 +116,9 @@ class SubscriptionService
 
             foreach ($tanggalList as $tanggal) {
                 $pemesanan = Pemesanan::create([
-                    'lapangan_id' => $lapangan->id,
-                    'member_id' => $member->id,
-                    'paket_langganan_id' => $paket->id,
+                    'lapangan_id' => $lapangan->id_lapangan,
+                    'member_id' => $member->id_member,
+                    'paket_langganan_id' => $paket->id_paket_langganan,
                     'sumber' => 'member',
                     'tanggal_main' => $tanggal->toDateString(),
                     'jam_mulai' => $jamMulai,
@@ -129,9 +129,9 @@ class SubscriptionService
                 ]);
 
                 foreach ($addons as $addon) {
-                    $jumlah = $addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id]) : 1;
+                    $jumlah = $addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id_layanan_tambahan]) : 1;
 
-                    $pemesanan->layananTambahan()->attach($addon->id, [
+                    $pemesanan->layananTambahan()->attach($addon->id_layanan_tambahan, [
                         'harga' => $addon->harga * $jumlah,
                         'jumlah' => $jumlah,
                     ]);

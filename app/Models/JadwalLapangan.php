@@ -10,6 +10,8 @@ class JadwalLapangan extends Model
 {
     protected $table = 'jadwal_lapangan';
 
+    protected $primaryKey = 'id_jadwal_lapangan';
+
     protected $fillable = [
         'lapangan_id',
         'jam_mulai',
@@ -34,7 +36,7 @@ class JadwalLapangan extends Model
 
     public function lapangan(): BelongsTo
     {
-        return $this->belongsTo(Lapangan::class);
+        return $this->belongsTo(Lapangan::class, 'lapangan_id');
     }
 
     /**

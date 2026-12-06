@@ -15,7 +15,7 @@ class JadwalController extends Controller
     {
         $daftarLapangan = Lapangan::orderBy('nama')->get();
 
-        $lapangan = $daftarLapangan->firstWhere('id', (int) $request->query('lapangan_id'))
+        $lapangan = $daftarLapangan->firstWhere('id_lapangan', (int) $request->query('lapangan_id'))
             ?? $daftarLapangan->first();
 
         $bulan = $request->query('bulan')

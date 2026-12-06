@@ -12,7 +12,7 @@
             <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pilih Lapangan</label>
             <select name="lapangan_id" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy/30">
                 @foreach ($daftarLapangan as $item)
-                    <option value="{{ $item->id }}" {{ $lapangan && $lapangan->id === $item->id ? 'selected' : '' }}>
+                    <option value="{{ $item->id_lapangan }}" {{ $lapangan && $lapangan->id_lapangan === $item->id_lapangan ? 'selected' : '' }}>
                         {{ $item->nama }} {{ $item->is_active ? '' : '(nonaktif)' }}
                     </option>
                 @endforeach
@@ -28,7 +28,7 @@
     @else
         <div class="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div class="flex items-center justify-between">
-                <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id, 'bulan' => $bulan->copy()->subMonth()->format('Y-m')]) }}"
+                <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id_lapangan, 'bulan' => $bulan->copy()->subMonth()->format('Y-m')]) }}"
                     class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">
                     &laquo; Sebelumnya
                 </a>
@@ -36,7 +36,7 @@
                     <div class="text-sm font-bold text-slate-800">{{ $bulan->translatedFormat('F Y') }}</div>
                     <div class="text-xs text-slate-500">{{ $lapangan->nama }}</div>
                 </div>
-                <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id, 'bulan' => $bulan->copy()->addMonth()->format('Y-m')]) }}"
+                <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id_lapangan, 'bulan' => $bulan->copy()->addMonth()->format('Y-m')]) }}"
                     class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">
                     Berikutnya &raquo;
                 </a>
@@ -65,7 +65,7 @@
                         @if (is_null($cell))
                             <div></div>
                         @elseif ($cell['isPast'] || ($cell['date']->isToday() && $cell['sisa'] === 0))
-                            <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id, 'bulan' => $bulan->format('Y-m'), 'tanggal' => $cell['date']->toDateString()]) }}"
+                            <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id_lapangan, 'bulan' => $bulan->format('Y-m'), 'tanggal' => $cell['date']->toDateString()]) }}"
                                 class="rounded-lg border p-2 text-center hover:border-slate-300 {{ $tanggal && $tanggal->isSameDay($cell['date']) ? 'border-gold bg-gold/10' : 'border-slate-100 bg-slate-50' }}">
                                 <div class="text-xs font-medium text-slate-400">{{ $cell['date']->day }}</div>
                                 <div class="mt-1 flex items-center justify-center gap-1 text-[11px] text-slate-400">
@@ -80,7 +80,7 @@
                                 <div class="mt-1 text-[11px] text-slate-300">&nbsp;</div>
                             </div>
                         @else
-                            <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id, 'bulan' => $bulan->format('Y-m'), 'tanggal' => $cell['date']->toDateString()]) }}"
+                            <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id_lapangan, 'bulan' => $bulan->format('Y-m'), 'tanggal' => $cell['date']->toDateString()]) }}"
                                 class="rounded-lg border p-2 text-center hover:border-gold {{ $tanggal && $tanggal->isSameDay($cell['date']) ? 'border-gold bg-gold/10' : 'border-slate-200 bg-white' }}">
                                 <div class="text-xs font-medium text-slate-700">{{ $cell['date']->day }}</div>
                                 <div class="mt-1 flex items-center justify-center gap-1 text-[11px] text-slate-500">
@@ -101,7 +101,7 @@
                         <h2 class="text-sm font-semibold text-slate-800">
                             Slot {{ $tanggal->translatedFormat('l, d F Y') }}
                         </h2>
-                        <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id, 'bulan' => $bulan->format('Y-m')]) }}"
+                        <a href="{{ route('admin.jadwal.index', ['lapangan_id' => $lapangan->id_lapangan, 'bulan' => $bulan->format('Y-m')]) }}"
                             class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
                             &#10005;
                         </a>

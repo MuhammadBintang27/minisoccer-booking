@@ -8,6 +8,8 @@ class LayananTambahan extends Model
 {
     protected $table = 'layanan_tambahan';
 
+    protected $primaryKey = 'id_layanan_tambahan';
+
     protected $fillable = [
         'nama',
         'harga',

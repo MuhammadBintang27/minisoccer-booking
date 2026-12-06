@@ -22,13 +22,13 @@ class LanggananRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'lapangan_id' => ['required', 'exists:lapangan,id'],
+            'lapangan_id' => ['required', 'exists:lapangan,id_lapangan'],
             'jadwal_id' => ['required', 'array', 'min:1'],
-            'jadwal_id.*' => ['exists:jadwal_lapangan,id'],
+            'jadwal_id.*' => ['exists:jadwal_lapangan,id_jadwal_lapangan'],
             'hari' => ['required', 'integer', 'between:1,7'],
             'bulan' => ['required', 'date_format:Y-m'],
             'layanan_tambahan_id' => ['sometimes', 'array'],
-            'layanan_tambahan_id.*' => ['exists:layanan_tambahan,id'],
+            'layanan_tambahan_id.*' => ['exists:layanan_tambahan,id_layanan_tambahan'],
             'layanan_tambahan_jumlah' => ['sometimes', 'array'],
             'layanan_tambahan_jumlah.*' => ['integer', 'min:1', 'max:20'],
         ];

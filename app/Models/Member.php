@@ -10,6 +10,8 @@ class Member extends Model
 {
     protected $table = 'member';
 
+    protected $primaryKey = 'id_member';
+
     protected $fillable = [
         'user_id',
         'kode_member',
@@ -26,17 +28,17 @@ class Member extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function pemesanan(): HasMany
     {
-        return $this->hasMany(Pemesanan::class);
+        return $this->hasMany(Pemesanan::class, 'member_id');
     }
 
     public function paketLangganan(): HasMany
     {
-        return $this->hasMany(PaketLangganan::class);
+        return $this->hasMany(PaketLangganan::class, 'member_id');
     }
 
     public function sisaPertemuanAktif(): int

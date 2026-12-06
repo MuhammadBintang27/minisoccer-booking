@@ -9,6 +9,8 @@ class LogPembayaran extends Model
 {
     protected $table = 'log_pembayaran';
 
+    protected $primaryKey = 'id_log_pembayaran';
+
     protected $fillable = [
         'pembayaran_id',
         'event_type',
@@ -24,6 +26,6 @@ class LogPembayaran extends Model
 
     public function pembayaran(): BelongsTo
     {
-        return $this->belongsTo(Pembayaran::class);
+        return $this->belongsTo(Pembayaran::class, 'pembayaran_id');
     }
 }

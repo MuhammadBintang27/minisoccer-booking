@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('layanan_tambahan', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_layanan_tambahan');
             $table->string('nama');
             $table->decimal('harga', 10, 2);
             // Layanan berbasis paket/durasi (mis. "Fotografer 2 Jam") biarkan false — jumlah dikunci 1,

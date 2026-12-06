@@ -26,7 +26,7 @@ class MemberRequest extends FormRequest
 
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($member->user_id)],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($member->user_id, 'id_users')],
             'phone' => ['required', 'string', 'max:20'],
             'status' => ['required', 'in:active,inactive'],
         ];

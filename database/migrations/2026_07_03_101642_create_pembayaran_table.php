@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pembayaran', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_pembayaran');
             $table->morphs('payable');
             $table->enum('channel', ['midtrans', 'cash'])->default('midtrans');
-            $table->foreignId('dikonfirmasi_oleh')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('dikonfirmasi_oleh')->nullable()->constrained('users', 'id_users')->nullOnDelete();
             $table->string('midtrans_order_id')->nullable()->unique();
             $table->string('midtrans_transaction_id')->nullable();
             $table->decimal('jumlah', 10, 2);

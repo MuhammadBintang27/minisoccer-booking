@@ -40,7 +40,7 @@ class BookingService
     {
         return $this->createBooking($lapangan, $slots, $tanggal, $addonQuantities, [
             'sumber' => 'member',
-            'member_id' => $member->id,
+            'member_id' => $member->id_member,
         ]);
     }
 
@@ -62,9 +62,9 @@ class BookingService
         }
 
         return DB::transaction(function () use ($lapangan, $tanggal, $jamMulai, $jamSelesai, $harga, $addonQuantities, $extra) {
-            Lapangan::where('id', $lapangan->id)->lockForUpdate()->first();
+            Lapangan::where('id_lapangan', $lapangan->id_lapangan)->lockForUpdate()->first();
 
-            $bentrok = Pemesanan::where('lapangan_id', $lapangan->id)
+            $bentrok = Pemesanan::where('lapangan_id', $lapangan->id_lapangan)
                 ->whereDate('tanggal_main', $tanggal)
                 ->whereIn('status', ['pending', 'confirmed'])
                 ->where('jam_mulai', '<', $jamSelesai)
@@ -77,7 +77,7 @@ class BookingService
 
             $pemesanan = Pemesanan::create([
                 ...$extra,
-                'lapangan_id' => $lapangan->id,
+                'lapangan_id' => $lapangan->id_lapangan,
                 'tanggal_main' => $tanggal->toDateString(),
                 'jam_mulai' => $jamMulai,
                 'jam_selesai' => $jamSelesai,
@@ -105,13 +105,13 @@ class BookingService
             return;
         }
 
-        $addons = LayananTambahan::whereIn('id', array_keys($addonQuantities))->where('is_active', true)->get();
+        $addons = LayananTambahan::whereIn('id_layanan_tambahan', array_keys($addonQuantities))->where('is_active', true)->get();
 
         foreach ($addons as $addon) {
             // Kunci ke 1 kalau layanan ini nggak diizinkan pakai jumlah, terlepas dari apa yang dikirim client.
-            $jumlah = $addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id]) : 1;
+            $jumlah = $addon->pakai_jumlah ? max(1, (int) $addonQuantities[$addon->id_layanan_tambahan]) : 1;
 
-            $pemesanan->layananTambahan()->attach($addon->id, [
+            $pemesanan->layananTambahan()->attach($addon->id_layanan_tambahan, [
                 'harga' => $addon->harga * $jumlah,
                 'jumlah' => $jumlah,
             ]);
@@ -126,12 +126,12 @@ class BookingService
 
         $paketIds = $stale->pluck('paket_langganan_id')->filter()->unique();
 
-        $jumlah = Pemesanan::whereIn('id', $stale->pluck('id'))->update(['status' => 'expired']);
+        $jumlah = Pemesanan::whereIn('id_pemesanan', $stale->pluck('id_pemesanan'))->update(['status' => 'expired']);
 
         // Kalau semua pertemuan sebuah paket_langganan sudah expired tapi paketnya sendiri
         // belum ikut expired (masih pending_payment), status paket jadi tidak sinkron dengan
         // pertemuannya — member masih bisa buka tombol bayar padahal slotnya sudah dilepas.
-        PaketLangganan::whereIn('id', $paketIds)
+        PaketLangganan::whereIn('id_paket_langganan', $paketIds)
             ->where('status', 'pending_payment')
             ->whereDoesntHave('pemesanan', fn ($q) => $q->where('status', 'pending'))
             ->get()

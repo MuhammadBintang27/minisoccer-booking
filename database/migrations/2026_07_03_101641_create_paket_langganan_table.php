@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('paket_langganan', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('member_id')->constrained('member')->cascadeOnDelete();
-            $table->foreignId('lapangan_id')->constrained('lapangan')->cascadeOnDelete();
+            $table->id('id_paket_langganan');
+            $table->foreignId('member_id')->constrained('member', 'id_member')->cascadeOnDelete();
+            $table->foreignId('lapangan_id')->constrained('lapangan', 'id_lapangan')->cascadeOnDelete();
             $table->unsignedTinyInteger('hari');
             $table->time('jam_mulai');
             $table->time('jam_selesai');

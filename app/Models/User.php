@@ -18,6 +18,8 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $primaryKey = 'id_users';
+
     protected $fillable = [
         'name',
         'email',
@@ -51,7 +53,7 @@ class User extends Authenticatable
 
     public function member(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(Member::class);
+        return $this->hasOne(Member::class, 'user_id');
     }
 
     public function isAdmin(): bool

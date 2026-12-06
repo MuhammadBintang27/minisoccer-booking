@@ -22,7 +22,7 @@ class LanggananController extends Controller
     public function create(Request $request, SubscriptionService $subscriptionService, AvailabilityService $availability): View
     {
         $daftarLapangan = Lapangan::where('is_active', true)->orderBy('nama')->get();
-        $lapangan = $daftarLapangan->firstWhere('id', (int) $request->query('lapangan_id'));
+        $lapangan = $daftarLapangan->firstWhere('id_lapangan', (int) $request->query('lapangan_id'));
 
         $slots = $lapangan
             ? $lapangan->jadwalLapangan()->where('is_closed', false)->orderBy('jam_mulai')->get()
@@ -42,11 +42,11 @@ class LanggananController extends Controller
 
             $statusPerTanggal = $tanggalPreview->map(
                 fn (Carbon $tanggal) => $availability->getSlotsForDate($lapangan, $tanggal)
-                    ->mapWithKeys(fn ($item) => [$item['slot']->id => $item['status']])
+                    ->mapWithKeys(fn ($item) => [$item['slot']->id_jadwal_lapangan => $item['status']])
             );
 
             foreach ($slots as $slot) {
-                $previewPerSlot[$slot->id] = $statusPerTanggal->map(fn ($map) => $map->get($slot->id, 'tersedia'));
+                $previewPerSlot[$slot->id_jadwal_lapangan] = $statusPerTanggal->map(fn ($map) => $map->get($slot->id_jadwal_lapangan, 'tersedia'));
             }
         }
 
@@ -62,8 +62,8 @@ class LanggananController extends Controller
 
         $member = $request->user()->member;
         $lapangan = Lapangan::findOrFail($validated['lapangan_id']);
-        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id)
-            ->whereIn('id', $validated['jadwal_id'])
+        $slots = JadwalLapangan::where('lapangan_id', $lapangan->id_lapangan)
+            ->whereIn('id_jadwal_lapangan', $validated['jadwal_id'])
             ->get();
         $bulan = Carbon::parse($validated['bulan'].'-01');
         $addonQuantities = $this->addonQuantities($validated);
@@ -86,7 +86,7 @@ class LanggananController extends Controller
 
     public function show(Request $request, PaketLangganan $paket): View
     {
-        abort_unless($paket->member_id === $request->user()->member->id, 403);
+        abort_unless($paket->member_id === $request->user()->member->id_member, 403);
 
         $opsiBayar = [];
 
@@ -113,7 +113,7 @@ class LanggananController extends Controller
      */
     public function opsiBayar(Request $request, PaketLangganan $paket, PaymentService $paymentService)
     {
-        abort_unless($paket->member_id === $request->user()->member->id, 403);
+        abort_unless($paket->member_id === $request->user()->member->id_member, 403);
 
         $customerDetails = [
             'first_name' => $request->user()->name,

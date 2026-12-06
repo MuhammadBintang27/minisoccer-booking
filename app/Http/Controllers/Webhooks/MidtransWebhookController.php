@@ -36,12 +36,12 @@ class MidtransWebhookController extends Controller
         }
 
         LogPembayaran::create([
-            'pembayaran_id' => $pembayaran->id,
+            'pembayaran_id' => $pembayaran->id_pembayaran,
             'event_type' => $payload['transaction_status'] ?? 'unknown',
             'payload' => $payload,
         ]);
 
-        ProcessMidtransNotification::dispatch($pembayaran->id, $payload);
+        ProcessMidtransNotification::dispatch($pembayaran->id_pembayaran, $payload);
 
         return response()->json(['message' => 'ok']);
     }

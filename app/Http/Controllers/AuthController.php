@@ -35,8 +35,8 @@ class AuthController extends Controller
         ]);
 
         Member::create([
-            'user_id' => $user->id,
-            'kode_member' => 'MBR-'.str_pad((string) $user->id, 6, '0', STR_PAD_LEFT),
+            'user_id' => $user->id_users,
+            'kode_member' => 'MBR-'.str_pad((string) $user->id_users, 6, '0', STR_PAD_LEFT),
             'tanggal_gabung' => now(),
             'status' => 'active',
         ]);
